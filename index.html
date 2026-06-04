@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Codefest Judging Dashboard</title>
+
+<style>
+
+:root{
+    --primary:#103b99;
+    --secondary:#2563eb;
+    --bg:#f4f7fb;
+    --white:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e5e7eb;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:var(--bg);
+}
+
+/* HEADER */
+
+header{
+
+    height:85px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f2d7a,
+        #2563eb
+    );
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+
+    position:sticky;
+    top:0;
+
+    z-index:1000;
+}
+
+.logo-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+
+    width:180px;
+    height:55px;
+
+    background:white;
+
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#999;
+    font-size:13px;
+}
+
+/* GANTI NANTI */
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.header-title h1{
+    font-size:22px;
+}
+
+.header-title p{
+    opacity:.8;
+    font-size:13px;
+}
+
+.search-box input{
+
+    width:300px;
+
+    padding:12px 15px;
+
+    border:none;
+    border-radius:10px;
+
+    outline:none;
+}
+
+/* LAYOUT */
+
+.main{
+
+    display:flex;
+
+    height:
+    calc(100vh - 85px);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+    width:280px;
+
+    background:white;
+
+    overflow-y:auto;
+
+    border-right:
+    1px solid var(--border);
+}
+
+.sidebar-header{
+
+    padding:20px;
+
+    font-weight:bold;
+
+    border-bottom:
+    1px solid var(--border);
+}
+
+.school-item{
+
+    padding:14px 20px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.school-item:hover{
+
+    background:#eef4ff;
+}
+
+.school-item.active{
+
+    background:#dbeafe;
+
+    font-weight:600;
+}
+
+/* CONTENT */
+
+.content{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:25px;
+}
+
+/* STATS */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:15px;
+
+    margin-bottom:25px;
+}
+
+.stat-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:16px;
+
+    box-shadow:
+    0 3px 10px rgba(0,0,0,.05);
+}
+
+.stat-value{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:var(--primary);
+}
+
+.stat-label{
+
+    color:var(--muted);
+}
+
+/* SCHOOL TITLE */
+
+.school-title{
+
+    margin-bottom:20px;
+
+    font-size:24px;
+
+    color:var(--primary);
+}
+
+/* GRID */
+
+.student-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(300px,1fr));
+
+    gap:18px;
+}
+
+.student-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.05);
+}
+
+.student-card:hover{
+
+    transform:translateY(-4px);
+}
+
+.student-name{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+}
+
+.student-school{
+
+    color:var(--muted);
+
+    margin-bottom:10px;
+}
+
+.student-project{
+
+    color:var(--primary);
+
+    font-weight:600;
+}
+
+/* DETAIL PAGE */
+
+.detail-page{
+
+    display:none;
+
+    max-width:1000px;
+}
+
+.back-btn{
+
+    border:none;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    margin-bottom:20px;
+}
+
+.detail-card{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.05);
+}
+
+.badge{
+
+    display:inline-block;
+
+    background:#dbeafe;
+
+    color:#1d4ed8;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    margin-bottom:20px;
+}
+
+.detail-name{
+
+    font-size:34px;
+
+    margin-bottom:10px;
+}
+
+.detail-school{
+
+    color:var(--muted);
+
+    margin-bottom:20px;
+}
+
+.detail-title{
+
+    color:var(--primary);
+
+    margin-bottom:15px;
+}
+
+.detail-desc{
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+}
+
+.link-group{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.link-btn{
+
+    text-decoration:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo-section">
+
+        <div class="logo">
+
+            <img
+	            src="C:\Users\THOMAS\Music\codefest.png"
+	            class="event-logo"
+	            alt="Logo Event"
+        	>
+
+        </div>
+
+        <div class="header-title">
+            <h1>Codefest Judging Dashboard</h1>
+            <p>UOB My Digital Space x Ruangguru</p>
+        </div>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari peserta...">
+
+    </div>
+
+</header>
+
+<div class="main">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            🏫 Daftar Sekolah
+        </div>
+
+        <div id="schoolList"></div>
+
+    </aside>
+
+    <main class="content">
+
+        <div id="listView">
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div
+                    class="stat-value"
+                    id="schoolCount"></div>
+
+                    <div class="stat-label">
+                        Total Sekolah
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div
+                    class="stat-value"
+                    id="studentCount"></div>
+
+                    <div class="stat-label">
+                        Total Peserta
+                    </div>
+                </div>
+
+            </div>
+
+            <div
+            class="school-title"
+            id="currentSchool">
+            </div>
+
+            <div
+            class="student-grid"
+            id="studentGrid">
+            </div>
+
+        </div>
+
+        <div
+        class="detail-page"
+        id="detailView">
+
+            <button
+            class="back-btn"
+            onclick="backToList()">
+
+                ← Kembali
+
+            </button>
+
+            <div class="detail-card">
+
+                <div class="badge">
+                    Peserta Codefest
+                </div>
+
+                <h1
+                class="detail-name"
+                id="detailName">
+                </h1>
+
+                <div
+                class="detail-school"
+                id="detailSchool">
+                </div>
+
+                <h2
+                class="detail-title"
+                id="detailTitle">
+                </h2>
+
+                <p
+                class="detail-desc"
+                id="detailDesc">
+                </p>
+
+                <div class="link-group">
+
+                    <a
+                    id="projectLink"
+                    target="_blank"
+                    class="link-btn">
+
+                        🚀 Project
+
+                    </a>
+
+                    <a
+                    id="stage1Link"
+                    target="_blank"
+                    class="link-btn">
+
+                        📁 Stage 1
+
+                    </a>
+
+                    <a
+                    id="pitchLink"
+                    target="_blank"
+                    class="link-btn">
+
+                        🎤 Pitch Deck
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+/* ======================
+   DATA PESERTA
+====================== */
+
+const students = [
+
+{
+name:"Rayhan Yusuf Mansur Alkarimy",
+school:"PKBM KHAIRUNNAS",
+title:"Cuan Tracker",
+description:"Proyek ini bertujuan untuk mengetahui pemasukan dan pengeluaran seseorang",
+project:"https://colab.research.google.com/drive/1y3y6wRbin0Zb8mq03Eb-dnLtjKs7sIwy",
+stage1:"https://colab.research.google.com/drive/1VfhRmjCn4zzX6gCvaF_LhEc0yCCgKmzw?usp=sharing ",
+pitch:"https://drive.google.com/open?id=1wpZbrdDIgUhGvA2Zq6G2aCWgRD2TTIEY"
+},
+
+{
+name:"Aaqilah Lisanatul Husna",
+school:"SMP NEGERI 12 SURABAYA",
+title:"SmartSpend: Kelola Uang Saku Lebih Seru Bersama Spendy!",
+description:"SmartSpend adalah aplikasi asisten finansial cerdas yang dirancang khusus untuk membantu remaja, khususnya siswa SMP dalam mengelola uang saku secara bijak. Berbeda dengan aplikasi pencatat keuangan biasa, SmartSpend berfungsi sebagai asisten digital yang melatih pengguna untuk berpikir kritis sebelum melakukan pembelian agar tidak terjebak dalam perilaku belanja impulsif (lapar mata) dengan cara yang sangat interaktif bersama maskot bernama Spendy. Selain sebagai pencatat keuangan, SmartSpend juga dapat bekerja sebagai penghitung perkiraan tabungan ketika uang tidak mencukupi untuk membeli barang yang ingin dibeli.",
+project:"https://gallery.appinventor.mit.edu/?galleryid=6efea1b4-e53f-4700-9163-f5a4120a0556",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=6efea1b4-e53f-4700-9163-f5a4120a0556",
+pitch:"https://drive.google.com/open?id=1Cn8C5q5LMwM5HfjWpjL-AQ7QUpuDOavZ"
+},
+
+{
+name:"Darlene Vienna Budiman",
+school:"SMP KRISTEN PETRA 5 SURABAYA",
+title:"Expense Tracker App",
+description:"Expense tracker app adalah aplikasi yang bisa memantau keuangan pengguna. Terdapat fitur pemasukan yang disertai amount, source, dan date/month/year. Ada fitur pengeluaran yang disertai amount, what for, dan date/month/year. Ada transaction history sehingga pengguna dapat memantau lebih mudah",
+project:"https://gallery.appinventor.mit.edu/?galleryid=a45ded1c-ad21-44aa-b76b-cb5619fdb01a",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=904d08fe-6703-4f1b-b8c6-5e72e7c87e4d",
+pitch:"https://drive.google.com/open?id=1dKit7wzhaEkTM9ihY_6GHeP2GVgsczP2"
+},
+
+{
+name:"Nathaniel Stephen Sandag",
+school:"SMP NEGERI 17 SURABAYA",
+title:"konversi keuangan",
+description:"konversi mata uang (dolar,yen,yuan,ringgit)",
+project:"https://gallery.appinventor.mit.edu/?galleryid=5f087b13-a372-4cdf-be05-d426712b5c0f",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=5f087b13-a372-4cdf-be05-d426712b5c0f",
+pitch:"https://drive.google.com/open?id=1OnvJtRrVwU1sShNr3epklaaT_m4otDRW"
+},
+
+{
+name:"Danadyaksa Reynald Adhyastha",
+school:"SD K. PETRA 9 SURABAYA",
+title:"Greg & Natalia: Misi Uang Jajan Pintar",
+description:"Project Video Interaktif: Scratch",
+project:"https://scratch.mit.edu/projects/1299215741/",
+stage1:"https://scratch.mit.edu/projects/1315876559/",
+pitch:"https://drive.google.com/open?id=1sm3Jo1cOa4uyk9M0S9YmlI4Fed40ix26"
+},
+
+{
+name:"Eilene Adelia Mulyono",
+school:"SMP KRISTEN PETRA 5 SURABAYA",
+title:"Money Tracker + (Cuan Tracker)",
+description:".Money Tracker Plus adalah aplikasi pengelolaan keuangan sederhana yang membantu pengguna mencatat pemasukan dan pengeluaran harian serta mengatur target menabung. Aplikasi ini dilengkapi dengan fitur login menggunakan email dan password, sehingga data pengguna lebih aman. Pengguna dapat melihat saldo secara otomatis setelah menambah atau mengurangi uang, lalu menghubungkannya dengan target tabungan agar progres menabung dapat dipantau dengan mudah. Aplikasi ini dibuat untuk membantu pengguna, khususnya pelajar, agar lebih bijak dalam mengatur uang dan membiasakan diri menabung sejak dini.",
+project:"https://gallery.appinventor.mit.edu/?galleryid=175e9e85-7001-430b-85e6-e3dff22ecf4d",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=175e9e85-7001-430b-85e6-e3dff22ecf4d",
+pitch:"https://drive.google.com/open?id=1wLWaNvsigm1Vl7encc5tIKb4ZI2iCwcd"
+},
+
+{
+name:"Anandita Athiyaa Mayza",
+school:"SMP NEGERI 17 SURABAYA",
+title:"Pengatur uang saku : Budget Buddy",
+description:"Budget Buddy adalah aplikasi manajemen keuangan pribadi yang dirancang khusus untuk membantu pelajar mengelola uang saku dengan lebih bijak, disiplin, dan terencana.",
+project:"https://gallery.appinventor.mit.edu/?galleryid=4d8816d1-04d7-4ac7-a36f-90555bc03c9d",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=4d8816d1-04d7-4ac7-a36f-90555bc03c9d",
+pitch:"https://drive.google.com/open?id=1aPJR--5CI4ngLnE22uJxJnE5XhKqWGQs"
+},
+
+{
+name:"Zaidan Fathiya Ahmad",
+school:"PKBM KHAIRUNNAS",
+title:"Spendly 2.0",
+description:"Spendly 2.0 adalah teman finansial digital yang membantu kamu untuk mengelola uang dengan lebih bijak. Dengan fitur pencatatan transaksi, target tabungan, dan analisis kebutuhan serta keinginan, Spendly 2.0 dapat membantu kamu mengambil keputusan keuangan yang lebih cerdas setiap hari.",
+project:"https://colab.research.google.com/drive/1E5QmedJkQRGbYlfjrugKTFTsHPyvvAK5?usp=sharing",
+stage1:"https://drive.google.com/open?id=1McfKlhrHM7df0fRGtrS1RxzH9YOlSyNZ&usp=drive_copy",
+pitch:"https://drive.google.com/open?id=1fkJhyTMoEOZp5MR9hqmLsbLt06P5v6dg"
+},
+
+{
+name:"Felisya Kunfrisetia Putri",
+school:"SMP NEGERI 17 SURABAYA",
+title:"SmartSavings",
+description:"SmartSaving adalah aplikasi celengan digital yang dirancang untuk membantu pengguna merencanakan dan melacak target tabungan secara personal. Aplikasi ini mempermudah pengguna untuk menetapkan target barang impian, mencatat setiap setoran tabungan secara berkala, serta memantau total dana yang terkumpul dan sisa kekurangan uang secara otomatis.",
+project:" https://gallery.appinventor.mit.edu/?galleryid=013ce3eb-9b6a-45ae-94fc-889cb6d1d7f6",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=013ce3eb-9b6a-45ae-94fc-889cb6d1d7f6",
+pitch:"https://drive.google.com/open?id=1T8HrjUC2gFJzPIVFrUGLqZ6iSNDT6nSm"
+},
+
+{
+name:"Hafiza Khaira Lubna",
+school:"SMP NEGERI 12 SURABAYA",
+title:"SAVONEY",
+description:"Savoney adalah aplikasi tabungan yang memiliki fitur menabung, mengelola serta perencanaan tabungan melalui batas pengeluaran dan target tabungan harian yang dapat ditentukan,membantu pengguna dalam pengambilan keputusan, membedakan pengeluaran kebutuhan dan keinginan serta mengelompokkan pengeluaran sesuai kategori, perhitungan saldo otomatis dan pencatatan saldo tabungan",
+project:"https://gallery.appinventor.mit.edu/?galleryid=67cd11bd-7943-45da-b861-fd7668a17328",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=1aa7e9c0-af79-4fec-a344-635358029977",
+pitch:"https://drive.google.com/open?id=1ilaaOklmqfspS_P3bIZSJyj4_dB5LRhf"
+},
+
+
+{
+name:"Richoosen Adrian Fanuel Setiahadi",
+school:"SMP KRISTEN PETRA 5 SURABAYA",
+title:"Pikir4Kali",
+description:"Alat bantu pikir Finansial Jangka panjang",
+project:"https://gallery.appinventor.mit.edu/?galleryid=cf899fa4-741a-452f-b879-216504d5077c",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=cf899fa4-741a-452f-b879-216504d5077c",
+pitch:"https://drive.google.com/open?id=1g309lfTPS1EqBKBvyCerMcSx_VbznAsj"
+},
+
+{
+name:"M. Daffa Zufar Fakhruddin",
+school:"SMAS DHARMA WANITA SURABAYA",
+title:"OMSET PENGHASILAN ",
+description:"Menghitung omset penghasilan ",
+project:"https://colab.research.google.com/drive/1atBPamA1hU_GsUs60dTYubYc8RqCQI0y?authuser=1#scrollTo=G00z2jz8FdXv",
+stage1:"https://colab.research.google.com/drive/1atBPamA1hU_GsUs60dTYubYc8RqCQI0y?usp=sharing",
+pitch:"https://drive.google.com/open?id=1fEKxHCGrtokJfTPGuPm0iPyuNMyFxMPJ"
+},
+
+{
+name:"Nurizka Latifa",
+school:"SMAS DHARMA WANITA SURABAYA",
+title:"Catat Cuan: Rekap Keuangan Setiap Hari",
+description:"Catat Cuan adalah aplikasi pencatatan keuangan pribadi berbasis Python yang dirancang untuk membantu pengguna dalam mencatat pemasukan dan pengeluaran sehari-hari secara mudah dan terstruktur. Aplikasi ini dilengkapi dengan fitur rekap keuangan otomatis yang langsung menampilkan total pemasukan, total pengeluaran, serta sisa saldo tanpa perlu perhitungan manual.",
+project:"https://colab.research.google.com/drive/1SbBEokVSa-fbc7-MIqMzLwyCyxoMVsfE?usp=drive_link",
+stage1:"https://colab.research.google.com/drive/1SbBEokVSa-fbc7-MIqMzLwyCyxoMVsfE?usp=sharing",
+pitch:"https://drive.google.com/open?id=1pZtTFB4j9O_7vapiTljlPA5Q9RuQbTEV"
+},
+
+{
+name:"Matthew Louison Wijaya",
+school:"SD K. PETRA 9 SURABAYA",
+title:"Uang Monster",
+description:"Di proyek saya ada anak yang bernama kevin yang mendapatkan uang monster yang bertambah besar saat ia mendapat uang dan sebaliknya. Lalu kevin dapat membeli tiket pertandingan kasti, jika tidak membeli tiket atau menjual tiketnya kembali maka ia akan kaya. Lalu ia dapat mendonasikan uang ke pantiasuhan. Setelah itu kevin menjadi kaya dan disukai oleh banyak orang. ",
+project:"https://scratch.mit.edu/projects/1297735932",
+stage1:"https://scratch.mit.edu/projects/1325858618/",
+pitch:"https://drive.google.com/open?id=1SSP2bLdESGlwEjU9OUZFYtp36q6HOR_g"
+},
+
+{
+name:"Audrey Vania",
+school:"SD K. PETRA 9 SURABAYA",
+title:"Lily's Adventure",
+description:"Lily’s Adventure adalah sebuah game dengan model interactive storytelling, yang berfokuskan kepada keseharian seorang anak bernama Lily, yang bertugas menyelesaikan quest hingga rutinitas di sekolah dan memiliki tujuan utama menabung untuk masa depannya.",
+project:"https://scratch.mit.edu/projects/1312228773",
+stage1:"https://scratch.mit.edu/projects/1318250489",
+pitch:"https://drive.google.com/open?id=12YF6rq5G8WbsJAazK4x0iV02Uj5PPcte"
+},
+
+{
+name:"Gareth Jonathan",
+school:"SD K. PETRA 9 SURABAYA",
+title:"SI ASEP",
+description:"Si asep akan pergi dalam pertualangan tetapi akan menghadapi banyak pilihan,kamu akan membantu asep untuk memilih pilihan yang benar.apakah asep akan tidur nyenyak atau tidak.",
+project:"https://scratch.mit.edu/projects/1297733353",
+stage1:"https://drive.google.com/file/d/1LadX8Rp49sq9H8r37wtGfmnzp622orOF/view?usp=drive_link ",
+pitch:"https://drive.google.com/open?id=19QrDaRK6a1sDQx-1DHGh014tlQCPkniI"
+},
+
+{
+name:"Rayleigh Kuwari",
+school:"SMP KRISTEN PETRA 5 SURABAYA",
+title:"Dynamic savings",
+description:"Aplikasi membantu menyatat progres penabungan dan memberi tips sesuai sifat pengguna.",
+project:"https://gallery.appinventor.mit.edu/?galleryid=daf67601-06e2-4e11-8711-b054be521a40",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=daf67601-06e2-4e11-8711-b054be521a40",
+pitch:"https://drive.google.com/open?id=1RsEWekYzfqtTIi-aunt3Ttm1avGtpClB"
+},
+
+{
+name:"Kayla Diva Kallista",
+school:"SMP MUHAMMADIYAH 17 SURABAYA",
+title:"Target Tabunganku ",
+description:"Target TabunganKu adalah aplikasi sederhana untuk membantu pengguna mengatur tabungan dan mencatat uang masuk maupun uang keluar. Aplikasi ini digunakan untuk memantau saldo tabungan, menentukan target uang, dan melihat sisa tabungan secara mudah. Untuk menggunakannya, pengguna memasukkan target uang terlebih dahulu, lalu mengisi nominal uang dan memilih tombol tambah atau ambil sesuai kebutuhan.",
+project:"https://gallery.appinventor.mit.edu/?galleryid=e2f68cfc-b52b-42b0-923d-5a6f045becb",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=96503de2-58ee-4bef-8ac6-dae4d622c93e",
+pitch:"https://drive.google.com/open?id=1TF-KnlPdPbPh7_PsU_Hr9wutQFnZVcuU-U85jo1VEMM"
+},
+
+{
+name:"Christopher Aaron Nathaniel",
+school:"SMP KRISTEN PETRA 5 SURABAYA",
+title:"Finovo: Building Financial Awareness Through Simplicity",
+description:"Finovo merupakan aplikasi manajemen keuangan sederhana yang berfokus pada peningkatan kesadaran finansial pengguna. Banyak orang, khususnya pelajar dan generasi muda, mengalami kesulitan dalam memantau arus keuangan karena proses pencatatan yang dianggap rumit. Finovo hadir sebagai solusi dengan menyediakan fitur pencatatan pemasukan dan pengeluaran yang mudah digunakan, sehingga pengguna dapat memahami kebiasaan keuangannya, mengontrol pengeluaran, dan mengambil keputusan finansial yang lebih bijak. Dengan mengutamakan kesederhanaan dan kemudahan penggunaan, Finovo mendorong terbentuknya kebiasaan pengelolaan keuangan yang lebih sehat.",
+project:"https://gallery.appinventor.mit.edu/?galleryid=25f14acd-2763-49e3-a558-b8fd8cc521b8",
+stage1:"https://gallery.appinventor.mit.edu/?galleryid=25f14acd-2763-49e3-a558-b8fd8cc521b8",
+pitch:"https://drive.google.com/open?id=137mIQr-2IL9F4cY7ufccmaNBdxJkZ1JL"
+},
+
+{
+name:"Marcella Lovelia Heruten",
+school:"SD K. PETRA 9 SURABAYA",
+title:"Cerita Olivv dan Hewan Jenn",
+description:"Proyek ini menceritakan tentang seorang anak bernama Olivv dan hewannya Jenn. Olivv dihadapkan pada 2 pilihan saat pergi ke supermarket, memilih tempat makan, dan pilihan untuk hidup hemat atau boros, dimana pilihan Olivv dapat membuat hewan Jenn bertambah besar atau bertambah kecil.",
+project:"https://scratch.mit.edu/projects/1298286069",
+stage1:"https://scratch.mit.edu/projects/1325858269/",
+pitch:"https://drive.google.com/open?id=1EmbJb1wqxKY5QB0oUz9eitXuiFzu9ptn"
+},
+
+{
+name:"Jaya Pranata Halim",
+school:"SMP KRISTEN PETRA 5 SURABAYA",
+title:"#",
+description:"#",
+project:"https://gallery.appinventor.mit.edu/?galleryid=6abe3733-34a0-4391-8a2b-7a1c656cc9bf",
+stage1:"#",
+pitch:"#"
+},
+
+{
+name:"M. Raffi Hamzah",
+school:"PKBM KHAIRUNNAS",
+title:"KALKULATOR CASHFLOW 2.0",
+description:"Kalkulator Cashflow 2.0 adalah aplikasi berbasis Python yang dirancang untuk membantu pengguna mengelola keuangan pribadi secara lebih terstruktur dan mudah dipahami. Aplikasi ini memungkinkan pengguna mencatat pemasukan berdasarkan sumber pendapatan, mengelompokkan pengeluaran ke dalam kategori kebutuhan dan keinginan, serta mengelola tabungan secara otomatis. Selain fitur pencatatan keuangan, aplikasi ini juga dilengkapi dengan analisis kondisi keuangan, prediksi cashflow, financial rank, serta fitur unggulan investasi emas digital yang memungkinkan pengguna melakukan simulasi pembelian emas, memantau aset emas yang dimiliki, dan melihat proyeksi nilai investasi berdasarkan estimasi ROI jangka panjang.",
+project:"https://colab.research.google.com/drive/1c5TvN6I0hYDfTO1tbyWjMREHqKA1Zupm?usp=sharing",
+stage1:"https://colab.research.google.com/drive/1c5TvN6I0hYDfTO1tbyWjMREHqKA1Zupm?usp=drive_link ",
+pitch:"https://drive.google.com/open?id=1p_D_7aUTPCJDZoH6z6LDJ5hbtardJJ1H"
+}
+
+];
+
+/* ======================
+   INITIALIZE
+====================== */
+
+const schools =
+[...new Set(
+students.map(s=>s.school)
+)].sort();
+
+document
+.getElementById("schoolCount")
+.innerText = schools.length;
+
+document
+.getElementById("studentCount")
+.innerText = students.length;
+
+const schoolList =
+document.getElementById("schoolList");
+
+schools.forEach((school,index)=>{
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    "school-item";
+
+    if(index===0)
+        div.classList.add("active");
+
+    div.innerText =
+    school;
+
+    div.onclick = ()=>{
+
+        document
+        .querySelectorAll(".school-item")
+        .forEach(i=>
+            i.classList.remove("active")
+        );
+
+        div.classList.add("active");
+
+        renderSchool(school);
+    };
+
+    schoolList.appendChild(div);
+
+});
+
+renderSchool(schools[0]);
+
+/* ======================
+   RENDER SEKOLAH
+====================== */
+
+function renderSchool(school){
+
+    document
+    .getElementById("currentSchool")
+    .innerText = school;
+
+    const grid =
+    document.getElementById("studentGrid");
+
+    grid.innerHTML = "";
+
+    students
+    .filter(
+        s=>s.school===school
+    )
+    .forEach(student=>{
+
+        const index =
+        students.indexOf(student);
+
+        grid.innerHTML += `
+
+        <div
+        class="student-card"
+        onclick="showDetail(${index})">
+
+            <div class="student-name">
+                ${student.name}
+            </div>
+
+            <div class="student-school">
+                ${student.school}
+            </div>
+
+            <div class="student-project">
+                ${student.title}
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+/* ======================
+   DETAIL
+====================== */
+
+function showDetail(index){
+
+    const s = students[index];
+
+    document
+    .getElementById("listView")
+    .style.display="none";
+
+    document
+    .getElementById("detailView")
+    .style.display="block";
+
+    detailName.innerText =
+    s.name;
+
+    detailSchool.innerText =
+    s.school;
+
+    detailTitle.innerText =
+    s.title;
+
+    detailDesc.innerText =
+    s.description;
+
+    projectLink.href =
+    s.project;
+
+    stage1Link.href =
+    s.stage1;
+
+    pitchLink.href =
+    s.pitch;
+}
+
+function backToList(){
+
+    document
+    .getElementById("detailView")
+    .style.display="none";
+
+    document
+    .getElementById("listView")
+    .style.display="block";
+}
+
+/* ======================
+   SEARCH
+====================== */
+
+document
+.getElementById("searchInput")
+.addEventListener("input",function(){
+
+    const keyword =
+    this.value.toLowerCase();
+
+    const cards =
+    document.querySelectorAll(".student-card");
+
+    cards.forEach(card=>{
+
+        card.style.display =
+        card.innerText
+        .toLowerCase()
+        .includes(keyword)
+
+        ? "block"
+        : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
